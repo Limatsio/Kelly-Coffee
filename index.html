@@ -475,12 +475,15 @@ body::before{
   .strip__item{border-right:none;border-bottom:1px solid var(--line);}
 }
 @media (max-width: 760px){
+  .nav{padding:.9rem 1.1rem;}
+  .nav__brand{font-size:1.15rem;}
   .nav__links{
     position:fixed;top:0;right:0;height:100vh;width:min(78vw,320px);
     background:var(--cream);flex-direction:column;
     padding:6rem 2rem 2rem;gap:1.6rem;
     transform:translateX(100%);transition:transform .4s var(--ease);
     box-shadow:-14px 0 30px -18px rgba(0,0,0,.3);
+    z-index:950;
   }
   .nav__links.is-open{transform:translateX(0);}
   .nav__link{color:var(--ink) !important;font-size:1.05rem;}
@@ -489,11 +492,112 @@ body::before{
   body.menu-open .nav__burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
   body.menu-open .nav__burger span:nth-child(2){opacity:0;}
   body.menu-open .nav__burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-  .menu-tabs{top:58px;}
+  .menu-tabs{top:52px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:1rem;}
+  .menu-tabs::-webkit-scrollbar{height:4px;}
+  .menu-tab{white-space:nowrap;}
+
+  /* HERO */
+  .hero{min-height:100svh;align-items:flex-end;}
+  .hero__content{padding:1.4rem 1.2rem;padding-bottom:5.5rem;max-width:100%;}
+  .hero__title{font-size:clamp(2.1rem,9vw,2.8rem);}
+  .hero__lead{font-size:.95rem;margin-bottom:1.5rem;}
+  .hero__cta{width:100%;flex-direction:column;gap:.7rem;}
+  .hero__cta .btn{width:100%;}
+  .hero__scroll-hint{display:none;}
+
+  /* STRIP */
+  .strip__item{padding:1.6rem 1.2rem;gap:.8rem;}
+  .strip__item h4{font-size:.95rem;}
+  .strip__item p{font-size:.82rem;}
+
+  /* SECTION HEAD */
+  .section-head{padding:5.5rem 1.2rem 1.8rem;}
+  .section-head h2{font-size:clamp(1.9rem,8vw,2.6rem);}
+  .section-head__lead{font-size:.95rem;}
+
+  /* TEASER */
+  .teaser__copy{padding:2rem 1.2rem;}
+  .teaser__copy h2{font-size:clamp(1.8rem,7vw,2.4rem);}
+  .teaser__quote{font-size:clamp(1.25rem,5vw,1.6rem);}
+
+  /* TIMELINE */
+  .timeline{padding:.5rem 1.2rem 2.5rem;}
+  .tl-item{padding:2rem 0;gap:1.4rem;}
+  .tl-item__quote{font-size:clamp(1.25rem,5.5vw,1.6rem);}
+  .tl-item__note{font-size:.92rem;}
+
+  .mission{padding:3rem 1.2rem;}
+  .mission h3{font-size:clamp(1.5rem,6vw,2rem);}
+
+  /* MENU */
+  .menu-grid{grid-template-columns:1fr;margin:0 1.2rem;}
+  .menu-card{padding:1.5rem 1.2rem;}
+  .menu-card__desc{min-height:0;}
+  .ig-carousel{padding:3rem 1.2rem 3.5rem;}
+
+  /* REVIEWS */
+  .reviews-layout{padding:0 1.2rem 3.5rem;gap:2rem;}
+  .reviews-wall{grid-template-columns:1fr;}
+  .review-form-card{padding:1.6rem;}
+
+  /* VISITANOS */
+  .visit-layout{padding:0 1.2rem 3.5rem;gap:1.2rem;}
+  .visit-card{padding:1.2rem;gap:.8rem;}
+  .visit-card .icon{font-size:1.4rem;}
+  .visit-map{min-height:260px;}
+  .visit-map iframe{min-height:260px;}
+
+  /* CART */
+  .cart-drawer{width:100vw;}
+  .cart-drawer__head,.cart-drawer__body,.cart-drawer__foot{padding-left:1.2rem;padding-right:1.2rem;}
+
+  /* FOOTER */
+  .site-foot{padding:2rem 1.2rem;justify-content:center;text-align:center;flex-direction:column;}
+  .site-foot__links{flex-wrap:wrap;justify-content:center;gap:1rem 1.2rem;}
+
+  .toast{width:calc(100% - 2.4rem);left:1.2rem;transform:translateX(0) translateY(140%);text-align:center;justify-content:center;}
+  .toast.is-visible{transform:translateX(0) translateY(0);}
+}
+
+@media (max-width: 420px){
+  .hero__title{font-size:1.9rem;}
+  .nav__brand{font-size:1rem;}
+  .nav__brand-mark{font-size:1.1rem;}
+  .menu-card__name{font-size:1.15rem;}
+}
+/* ============================================================
+   SPLASH SCREEN
+============================================================ */
+.splash{
+  position:fixed;inset:0;z-index:3000;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s var(--ease), visibility .6s var(--ease);
+}
+.splash__mark{
+  width:clamp(90px,22vw,140px);height:clamp(90px,22vw,140px);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  animation:splashPulse 1.8s ease-in-out infinite;
+}
+.splash__mark .icon{width:100%;height:100%;color:var(--caramel);}
+.splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none;}
+@keyframes splashPulse{
+  0%,100%{transform:scale(1);opacity:.92;}
+  50%{transform:scale(1.06);opacity:1;}
+}
+@media (prefers-reduced-motion: reduce){
+  .splash__mark{animation:none;}
 }
 </style>
 </head>
 <body>
+
+<div class="splash" id="splashScreen" aria-hidden="true">
+  <div class="splash__mark">
+    <svg class="icon" viewBox="0 0 64 40"><use href="#ic-hand-cup"/></svg>
+  </div>
+</div>
 
 <svg width="0" height="0" style="position:absolute">
 <defs>
@@ -769,21 +873,35 @@ body::before{
   </section>
 
   <div class="menu-tabs" id="menuTabs" role="tablist">
-    <button class="menu-tab is-active" data-cat="cafe" role="tab" aria-selected="true">
-      <svg class="icon"><use href="#ic-cup"/></svg>Café
+    <button class="menu-tab is-active" data-cat="frias" role="tab" aria-selected="true">
+      <svg class="icon"><use href="#ic-leaf"/></svg>Bebidas frías
     </button>
-    <button class="menu-tab" data-cat="brunch" role="tab" aria-selected="false">
-      <svg class="icon"><use href="#ic-leaf"/></svg>Brunch
+    <button class="menu-tab" data-cat="cafeteriaFria" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-bean"/></svg>Cafetería fría
     </button>
-    <button class="menu-tab" data-cat="dulces" role="tab" aria-selected="false">
-      <svg class="icon"><use href="#ic-sparkle"/></svg>Dulces de la casa
+    <button class="menu-tab" data-cat="cafeteriaCaliente" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-cup"/></svg>Cafetería caliente
     </button>
-    <button class="menu-tab" data-cat="frias" role="tab" aria-selected="false">
-      <svg class="icon"><use href="#ic-bean"/></svg>Bebidas frías
+    <button class="menu-tab" data-cat="cafeTe" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-cup"/></svg>Café, té & otros
+    </button>
+    <button class="menu-tab" data-cat="extras" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-sparkle"/></svg>Extras / Cambios
+    </button>
+    <button class="menu-tab" data-cat="vitrina" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-leaf"/></svg>De nuestra vitrina
+    </button>
+    <button class="menu-tab" data-cat="ensaladas" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-leaf"/></svg>Ensaladas &amp; Bowls
+    </button>
+    <button class="menu-tab" data-cat="bolleria" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-sparkle"/></svg>Bollería &amp; Dulces
+    </button>
+    <button class="menu-tab" data-cat="combos" role="tab" aria-selected="false">
+      <svg class="icon"><use href="#ic-cup"/></svg>Combos &amp; Casa
     </button>
   </div>
 
-  <!-- PRECIOS DE EJEMPLO — confirmar carta real (nombres y valores) con la dueña antes de usar como propuesta final -->
   <div class="menu-grid" id="menuGrid"></div>
 
   <section class="ig-carousel">
@@ -873,9 +991,7 @@ body::before{
         <svg class="icon"><use href="#ic-cup"/></svg>
         <div>
           <h4>Horario</h4>
-          <!-- Horario oficial aún no publicado por el negocio: confirmar con la dueña antes de publicar horas exactas -->
-          <p>Recién abrimos nuestras puertas — muy pronto publicamos aquí
-          nuestro horario oficial. Síguenos en Instagram para novedades del día a día.</p>
+          <p style="margin-bottom:.5rem;">Lunes a sábado: 8:00 – 18:00 hrs<br>Domingo: Cerrado</p>
         </div>
       </div>
       <div class="visit-card">
@@ -949,32 +1065,102 @@ body::before{
   "use strict";
 
   /* ======================================================
+     SPLASH SCREEN
+  ====================================================== */
+  var splashScreen = document.getElementById('splashScreen');
+  function hideSplash(){
+    if(!splashScreen) return;
+    splashScreen.classList.add('is-hidden');
+    setTimeout(function(){ splashScreen.remove(); }, 700);
+  }
+  window.addEventListener('load', function(){
+    setTimeout(hideSplash, 900);
+  });
+  // fallback por si 'load' se demora (ej. video pesado)
+  setTimeout(hideSplash, 3200);
+
+  /* ======================================================
      DATA — MENÚ
-     PRECIOS Y NOMBRES DE EJEMPLO: confirmar carta real con
-     la dueña de Kelly Coffee antes de usar como propuesta final.
   ====================================================== */
   var MENU = {
-    cafe: [
-      {id:"c1", name:"Latte Kelly", desc:"Espresso de especialidad con leche vaporizada y un toque de canela.", price:3200, icon:"ic-cup"},
-      {id:"c2", name:"Cappuccino", desc:"Equilibrio clásico entre espresso, leche y espuma sedosa.", price:3000, icon:"ic-cup"},
-      {id:"c3", name:"Americano", desc:"Simple, intenso, honesto. Para quienes aman el café sin vueltas.", price:2600, icon:"ic-cup"},
-      {id:"c4", name:"Café de la casa", desc:"Nuestra selección de especialidad, en su forma más pura.", price:2800, icon:"ic-bean"}
-    ],
-    brunch: [
-      {id:"b1", name:"Tostado de palta", desc:"Pan de masa madre, palta, huevo pochado y semillas tostadas.", price:6500, icon:"ic-leaf"},
-      {id:"b2", name:"Huevos a la Kelly", desc:"Huevos benedictinos sobre pan artesanal, con salsa de la casa.", price:7200, icon:"ic-leaf"},
-      {id:"b3", name:"Sandwich brioche", desc:"Jamón artesanal, queso fundido y rúcula en pan brioche tostado.", price:6800, icon:"ic-leaf"}
-    ],
-    dulces: [
-      {id:"d1", name:"Tarta de limón merengada", desc:"Base crocante, crema de limón y merengue tostado a soplete.", price:3800, icon:"ic-sparkle"},
-      {id:"d2", name:"Cinnamon roll glaseado", desc:"Recién horneado, con glaseado suave y mucha canela.", price:3200, icon:"ic-sparkle"},
-      {id:"d3", name:"Croissant de mantequilla", desc:"Hojaldrado, dorado y con ese brillo que enamora a primera vista.", price:2600, icon:"ic-sparkle"},
-      {id:"d4", name:"Red velvet", desc:"Bizcocho aterciopelado con frosting de queso crema.", price:4200, icon:"ic-sparkle"}
-    ],
     frias: [
-      {id:"f1", name:"Cold brew", desc:"Extracción en frío por 12 horas. Suave, dulce, sin acidez.", price:3400, icon:"ic-bean"},
-      {id:"f2", name:"Limonada de la casa", desc:"Limón, menta fresca y un toque de jengibre.", price:3000, icon:"ic-leaf"},
-      {id:"f3", name:"Té helado artesanal", desc:"Infusión propia servida bien fría, ligera y aromática.", price:2900, icon:"ic-bean"}
+      {id:"f1", name:"Bebida lata", desc:"", price:2500, icon:"ic-leaf"},
+      {id:"f2", name:"Agua mineral con y sin gas", desc:"", price:2500, icon:"ic-leaf"},
+      {id:"f3", name:"Jugos naturales", desc:"Pulpa de fruta según disponibilidad.", price:4500, icon:"ic-leaf"},
+      {id:"f4", name:"Limonada tradicional", desc:"", price:4500, icon:"ic-leaf"},
+      {id:"f5", name:"Limonada menta jengibre", desc:"", price:4900, icon:"ic-leaf"},
+      {id:"f6", name:"Té helado", desc:"", price:4500, icon:"ic-leaf"},
+      {id:"f7", name:"Vitamina de naranja", desc:"100% naranja natural recién exprimida.", price:5500, icon:"ic-leaf"},
+      {id:"f8", name:"Cerveza sin alcohol", desc:"", price:4500, icon:"ic-leaf"}
+    ],
+    cafeteriaFria: [
+      {id:"cf1", name:"Café helado tradicional", desc:"Espresso con leche y helado de vainilla, terminado con salsa de chocolate y crema chantilly.", price:6500, icon:"ic-bean"},
+      {id:"cf2", name:"Chocolate helado", desc:"Mezcla fría de chocolate, leche y helado, finalizada con crema chantilly.", price:5900, icon:"ic-bean"},
+      {id:"cf3", name:"Café affogato", desc:"Helado de vainilla bañado con espresso caliente.", price:4900, icon:"ic-bean"},
+      {id:"cf4", name:"Milkshake helado", desc:"Leche con dos bolas de helado a elección.", price:6500, icon:"ic-bean"}
+    ],
+    cafeteriaCaliente: [
+      {id:"cc1", name:"Caramel latte macchiato", desc:"Espresso con leche caliente, toque de caramelo y suave espuma de leche.", price:4900, icon:"ic-cup"},
+      {id:"cc2", name:"Moccaccino", desc:"Espresso con salsa de chocolate y leche texturizada.", price:4900, icon:"ic-cup"},
+      {id:"cc3", name:"Vainilla latte macchiato", desc:"Espresso con leche caliente, esencia de vainilla y espuma ligera.", price:4900, icon:"ic-cup"},
+      {id:"cc4", name:"Cappuccino vienés", desc:"Doble espresso con leche texturizada y crema chantilly.", price:4900, icon:"ic-cup"},
+      {id:"cc5", name:"Café vienés", desc:"Doble espresso con crema chantilly y terminación de chocolate.", price:4900, icon:"ic-cup"},
+      {id:"cc6", name:"Chocolate caliente", desc:"Bebida de chocolate con leche espumada. Puedes pedirlo con marshmallows.", price:4900, icon:"ic-cup"},
+      {id:"cc7", name:"Cappuccino italiano", desc:"Doble espresso con leche texturizada y espuma de leche.", price:4200, icon:"ic-cup"},
+      {id:"cc8", name:"Café latte", desc:"Espresso con leche texturizada.", price:4400, icon:"ic-cup"}
+    ],
+    cafeTe: [
+      {id:"ct1", name:"Cortado doble", desc:"", price:4000, icon:"ic-cup"},
+      {id:"ct2", name:"Cortado", desc:"", price:3600, icon:"ic-cup"},
+      {id:"ct3", name:"Espresso", desc:"", price:2800, icon:"ic-cup"},
+      {id:"ct4", name:"Espresso doble", desc:"", price:3500, icon:"ic-cup"},
+      {id:"ct5", name:"Americano doble", desc:"", price:3800, icon:"ic-cup"},
+      {id:"ct6", name:"Americano", desc:"", price:3200, icon:"ic-cup"},
+      {id:"ct7", name:"Ristretto", desc:"", price:2800, icon:"ic-cup"},
+      {id:"ct8", name:"Té normal / negro / verde / infusiones", desc:"", price:1600, icon:"ic-bean"},
+      {id:"ct9", name:"Té con leche", desc:"", price:2400, icon:"ic-bean"},
+      {id:"ct10", name:"Matcha Latte", desc:"", price:4500, icon:"ic-bean"},
+      {id:"ct11", name:"Chai Latte", desc:"", price:4200, icon:"ic-bean"}
+    ],
+    extras: [
+      {id:"e1", name:"Leche entera / descremada / sin lactosa", desc:"", price:0, icon:"ic-sparkle"},
+      {id:"e2", name:"Cambio a leche vegetal", desc:"", price:1000, icon:"ic-sparkle"},
+      {id:"e3", name:"Agregado syrup vainilla o caramelo", desc:"", price:1000, icon:"ic-sparkle"},
+      {id:"e4", name:"Agregado salsa de chocolate", desc:"", price:1000, icon:"ic-sparkle"},
+      {id:"e5", name:"Agregado crema chantilly", desc:"", price:1000, icon:"ic-sparkle"}
+    ],
+    vitrina: [
+      {id:"v1", name:"Croissant Especial", desc:"Croissant grande con jamón de pavo, hojas frescas y tomate.", price:6850, icon:"ic-leaf"},
+      {id:"v2", name:"Ciabatta Pulled Pork", desc:"Pan ciabatta con cerdo BBQ, queso gouda y cebolla.", price:8950, icon:"ic-leaf"},
+      {id:"v3", name:"Baguette de Milanesa", desc:"Baguette con milanesa de pollo, pepinillos y mayo mostaza.", price:9750, icon:"ic-leaf"},
+      {id:"v4", name:"Wraps de Pollo", desc:"Wrap de pollo con hojas verdes, cebolla, palmitos y tomate.", price:8600, icon:"ic-leaf"},
+      {id:"v5", name:"Pizza", desc:"Pizza a la piedra con queso, pepperoni, aceitunas y rúcula.", price:5750, icon:"ic-leaf"}
+    ],
+    ensaladas: [
+      {id:"en1", name:"Ensalada César", desc:"Hojas verdes, pollo, crutones, parmesano y aderezo César.", price:10450, icon:"ic-leaf"},
+      {id:"en2", name:"Ensalada de Salmón Ahumado", desc:"Hojas frescas, salmón ahumado, palmitos, tomate y toque balsámico.", price:14550, icon:"ic-leaf"},
+      {id:"en3", name:"Ensalada Vegana", desc:"Mix de hojas, garbanzos, pepino, aceitunas negras y tahini.", price:9950, icon:"ic-leaf"},
+      {id:"en4", name:"Yogurt con Granola", desc:"Yogurt natural, granola de almendras y pulpa de frambuesa.", price:3000, icon:"ic-leaf"},
+      {id:"en5", name:"Ensalada de Frutas", desc:"Selección de frutas frescas de temporada.", price:2400, icon:"ic-leaf"}
+    ],
+    bolleria: [
+      {id:"bo1", name:"Medialuna Vainilla", desc:"", price:450, icon:"ic-sparkle"},
+      {id:"bo2", name:"Mini Muffin Chocolate", desc:"", price:1450, icon:"ic-sparkle"},
+      {id:"bo3", name:"Mini Muffin Vainilla", desc:"", price:1350, icon:"ic-sparkle"},
+      {id:"bo4", name:"Muffin Relleno Manjar", desc:"", price:3400, icon:"ic-sparkle"},
+      {id:"bo5", name:"Rolls de Canela", desc:"", price:2550, icon:"ic-sparkle"},
+      {id:"bo6", name:"Medialuna Rellena", desc:"", price:800, icon:"ic-sparkle"},
+      {id:"bo7", name:"Mini Rejilla", desc:"", price:800, icon:"ic-sparkle"},
+      {id:"bo8", name:"Torta de la Casa", desc:"", price:6200, icon:"ic-sparkle"},
+      {id:"bo9", name:"Pasteles de la Casa", desc:"Consulta los sabores disponibles del día.", price:5250, icon:"ic-sparkle"}
+    ],
+    combos: [
+      {id:"co1", name:"Combo Paila", desc:"Huevos a la paila, pan de cereales, café y jugo de naranja.", price:9500, icon:"ic-cup"},
+      {id:"co2", name:"Combo Puré de Palta", desc:"Pan con puré de palta, café y jugo de naranja.", price:11300, icon:"ic-cup"},
+      {id:"co3", name:"Combo Expresso", desc:"Café, jugo de naranja y medialuna.", price:3450, icon:"ic-cup"},
+      {id:"co4", name:"Combo Waffle", desc:"Waffle con frutas y miel, café y jugo de naranja.", price:7000, icon:"ic-cup"},
+      {id:"co5", name:"Desayuno para Dos", desc:"Selección para compartir con café, jugo, frutas y acompañamientos.", price:16600, icon:"ic-cup"},
+      {id:"co6", name:"Crema de Zapallo", desc:"Crema casera suave y reconfortante.", price:4450, icon:"ic-cup"}
     ]
   };
   var CLP = new Intl.NumberFormat('es-CL', {style:'currency', currency:'CLP', maximumFractionDigits:0});
@@ -1068,17 +1254,19 @@ body::before{
   function renderMenu(cat){
     var items = MENU[cat] || [];
     menuGrid.innerHTML = items.map(function(it){
+      var descHtml = it.desc ? '<p class="menu-card__desc">' + it.desc + '</p>' : '';
+      var priceText = it.price > 0 ? CLP.format(it.price) : 'Gratis';
       return '' +
         '<div class="menu-card">' +
           '<div class="menu-card__top">' +
             '<div>' +
               '<div class="menu-card__name">' + it.name + '</div>' +
-              '<p class="menu-card__desc">' + it.desc + '</p>' +
+              descHtml +
             '</div>' +
             '<svg class="icon menu-card__icon"><use href="#' + it.icon + '"/></svg>' +
           '</div>' +
           '<div class="menu-card__bottom">' +
-            '<span class="menu-card__price">' + CLP.format(it.price) + '</span>' +
+            '<span class="menu-card__price">' + priceText + '</span>' +
             '<button class="menu-card__add" data-add="' + it.id + '" data-cat="' + cat + '">' +
               '<svg class="icon"><use href="#ic-plus"/></svg> Agregar' +
             '</button>' +
@@ -1086,7 +1274,7 @@ body::before{
         '</div>';
     }).join('');
   }
-  renderMenu('cafe');
+  renderMenu('frias');
 
   menuTabs.forEach(function(tab){
     tab.addEventListener('click', function(){
